@@ -1,0 +1,35 @@
+{{ $utm := "?utm_source=bibliaccb&utm_medium=referral&utm_campaign=cta-cruzado&utm_content=rodape" }}
+<footer class="rodape">
+  <div class="rodape-dentro">
+    <div>
+      <a class="marca" href="{{ "/" | relURL }}">
+        <span class="marca-icone" aria-hidden="true">{{ partial "icone.html" "livro" }}</span>
+        <span class="marca-nome">BíbliaCCB</span>
+      </a>
+      <p class="rodape-aviso">O site BíbliaCCB não é um site oficial da Congregação Cristã no Brasil.</p>
+    </div>
+    <div>
+      <h2>Site</h2>
+      <ul>
+        <li><a href="{{ "/" | relURL }}">Início</a></li>
+        <li><a href="{{ "/" | relURL }}#livros">Livros</a></li>
+        <li><a href="{{ "/busca/" | relURL }}">Busca</a></li>
+        <li><a href="{{ "/sobre/" | relURL }}">Sobre o texto</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Também da Setbox</h2>
+      <ul>
+        <li><a href="{{ site.Params.hinario }}{{ $utm }}" target="_blank" rel="noopener">HinárioCCB.net</a></li>
+        <li><a href="{{ site.Params.relatorio }}{{ $utm }}" target="_blank" rel="noopener">RelatórioCCB.net</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Preferências</h2>
+      <ul>
+        <li><button type="button" data-tema-alternar><span data-tema-rotulo>Tema escuro</span></button></li>
+      </ul>
+    </div>
+    <p class="rodape-legal">Almeida Revista e Corrigida, edição de 1995 © Sociedade Bíblica do Brasil<br>© 2026 Setbox Serviços Digitais · CNPJ 08.889.601/0001-09<br>Av. Carneiro Leão, 563 - Zona 01, Maringá / PR - 87014-010</p>
+  </div>
+</footer>

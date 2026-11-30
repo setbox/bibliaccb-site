@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ block "titulo" . }}{{ if .IsHome }}{{ site.Title }}: a Bíblia Sagrada, Almeida Revista e Corrigida{{ else }}{{ .Title }} - {{ site.Title }}{{ end }}{{ end }}</title>
+<meta name="description" content="{{ block "descricao" . }}{{ site.Params.descricao }}{{ end }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta name="theme-color" content="#FAF9F7">
+{{- $ico := resources.Get "icones/favicon.ico" | fingerprint }}
+{{- $svg := resources.Get "icones/favicon.svg" | fingerprint }}
+{{- $apple := resources.Get "icones/apple-touch-icon.png" | fingerprint }}
+{{- $manifesto := resources.Get "icones/site.webmanifest" | resources.ExecuteAsTemplate "site.webmanifest" . | fingerprint }}
+<link rel="icon" href="{{ $ico.RelPermalink }}" sizes="48x48">
+<link rel="icon" href="{{ $svg.RelPermalink }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ $apple.RelPermalink }}">
+<link rel="manifest" href="{{ $manifesto.RelPermalink }}">
+<meta name="apple-mobile-web-app-title" content="BíbliaCCB">
+<script>
+(function () {
+  var raiz = document.documentElement;
+  try {
+    var tema = localStorage.getItem('tema');
+    var escuro = tema ? tema === 'escuro' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    raiz.dataset.tema = escuro ? 'escuro' : 'claro';
+    var escala = localStorage.getItem('escala');
+    if (escala) raiz.style.setProperty('--escala', escala);
+  } catch (e) {
+    raiz.dataset.tema = 'claro';
+  }
+})();
+</script>
+<link rel="preload" href="{{ "fonts/dmsans-variable.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/cormorant-variable.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{ $css := resources.Get "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- if hugo.IsProduction }}
+<script async src="https://vitrine.setbox.com.br/t.js" data-site="bibliaccb"></script>
+{{- end }}
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+{{ partial "cabecalho.html" . }}
+<main id="conteudo" class="pagina">
+{{ block "main" . }}{{ end }}
+</main>
+{{ partial "rodape.html" . }}
+{{ $js := resources.Get "js/site.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{ block "scripts" . }}{{ end }}
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Texto da ARC (SBB): protegido, nunca versionar nem publicar sem licença
+licenca-pendente/
+data/biblia/
+
+# Hugo
+public/
+resources/
+.hugo_build.lock
+
+
+__pycache__/
+
+# Índice da busca gerado localmente
+static/pagefind/
+.indice/

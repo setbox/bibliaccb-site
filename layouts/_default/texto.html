@@ -1,0 +1,7 @@
+{{ define "descricao" }}{{ with .Description }}{{ . }}{{ else }}{{ site.Params.descricao }}{{ end }}{{ end }}
+{{ define "main" }}
+<div class="conteudo texto-corrido">
+  <h1 class="display">{{ .Title }}</h1>
+  <div class="prosa">{{ .Content }}</div>
+</div>
+{{ end }}

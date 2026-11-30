@@ -1,0 +1,13 @@
+baseURL = "http://localhost:1313/"
+languageCode = "pt-BR"
+defaultContentLanguage = "pt-br"
+title = "BíbliaCCB"
+removePathAccents = true
+titleCaseStyle = "none"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "rss"]
+
+[params]
+descricao = "A Bíblia Sagrada na Almeida Revista e Corrigida, a versão usada nas congregações, para ler no celular."
+hinario = "https://hinarioccb.net/"
+relatorio = "https://relatorioccb.net/"

@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{ $livros := slice }}
+{{ range site.Data.biblia.books }}{{ $livros = $livros | append (dict "nome" .name "abrev" .abbr "slug" .slug "caps" .chapters "versos" .verses) }}{{ end }}
+<div class="conteudo busca">
+  <h1 class="display">Busca</h1>
+  <section class="grupo-busca" data-busca-grupo-refs hidden>
+    <h2 class="rotulo">Livros e capítulos</h2>
+    <ol class="resultados" data-busca-refs></ol>
+  </section>
+  <section class="grupo-busca">
+    <h2 class="rotulo" data-busca-titulo-texto hidden>No texto</h2>
+    <p class="suave pequeno" data-busca-estado aria-live="polite"></p>
+    <ol class="resultados" data-busca-resultados></ol>
+  </section>
+  <div class="dicas">
+    <span class="rotulo">Dicas</span>
+    <p class="pequeno suave">Digite uma referência para ir direto ao versículo: <strong>Sl 23</strong>, <strong>Jo 3:16</strong>, <strong>1Co 13</strong>.</p>
+  </div>
+</div>
+<script id="livros-dados" type="application/json">{{ $livros | jsonify | safeJS }}</script>
+{{ end }}
+{{ define "scripts" }}
+{{ $js := resources.Get "js/busca.js" | minify | fingerprint }}
+<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" data-pagefind="{{ "pagefind/pagefind.js" | relURL }}"></script>
+{{ end }}

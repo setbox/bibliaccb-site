@@ -1,0 +1,52 @@
+{{ define "main" }}
+{{ $books := site.Data.biblia.books }}
+<div class="conteudo inicio">
+  <section class="apresentacao">
+    <p class="rotulo">Almeida Revista e Corrigida</p>
+    <h1 class="display">A Bíblia Sagrada, <em>para ler onde estiver</em></h1>
+    <p class="prosa suave">Tradução de João Ferreira de Almeida, na versão usada nas congregações.</p>
+  </section>
+
+
+  <a class="cartao cartao-link continuar" href="#" data-continuar hidden>
+    <span class="continuar-texto">
+      <span class="rotulo">Continuar lendo</span>
+      <span class="titulo-3" data-continuar-titulo></span>
+    </span>
+    {{ partial "icone.html" "seta" }}
+  </a>
+
+  {{ partial "anuncio.html" (dict "tipo" "nativo" "slot" "nativo-conteudo") }}
+
+  <section id="livros" class="livros">
+    <h2 class="titulo-2">Livros</h2>
+    <div class="abas" role="tablist" aria-label="Testamento">
+      <button type="button" class="chip" role="tab" aria-selected="true" aria-controls="lista-vt" id="aba-vt" data-aba="vt">Velho Testamento</button>
+      <button type="button" class="chip" role="tab" aria-selected="false" aria-controls="lista-nt" id="aba-nt" data-aba="nt">Novo Testamento</button>
+    </div>
+    {{ range $t := slice (dict "id" "vt" "nome" "VT" "titulo" "Velho Testamento") (dict "id" "nt" "nome" "NT" "titulo" "Novo Testamento") }}
+    <div class="lista-testamento" id="lista-{{ $t.id }}" role="tabpanel" aria-labelledby="aba-{{ $t.id }}" data-painel="{{ $t.id }}">
+      <h3 class="so-leitor">{{ $t.titulo }}</h3>
+      <ul class="lista cartao">
+        {{ range $books }}{{ if eq .testament $t.nome }}
+        <li><a class="linha" href="{{ printf "/%s/" .slug | relURL }}"><span class="linha-nome">{{ .name }}</span><span class="dado suave">{{ .chapters }} cap.</span>{{ partial "icone.html" "seta" }}</a></li>
+        {{ end }}{{ end }}
+      </ul>
+    </div>
+    {{ end }}
+  </section>
+
+  <a class="cartao cartao-link chamada" href="{{ site.Params.hinario }}">
+    <span class="chamada-icone">{{ partial "icone.html" "nota" }}</span>
+    <span class="chamada-texto">
+      <span class="titulo-3">Acompanhe os hinos no culto</span>
+      <span class="suave pequeno">As letras do Hinário 5, para ler no celular.</span>
+      <span class="link-acao pequeno">HinárioCCB.net ↗</span>
+    </span>
+  </a>
+
+  <div class="inicio-torre">
+    {{ partial "anuncio.html" (dict "tipo" "torre" "slot" "torre") }}
+  </div>
+</div>
+{{ end }}

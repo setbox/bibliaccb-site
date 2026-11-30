@@ -1,0 +1,30 @@
+<header class="cabecalho">
+  <div class="cabecalho-conteudo">
+    {{ if or .IsHome (eq .Kind "section") (eq .Layout "texto") (eq .Layout "busca") }}
+    <a class="marca" href="{{ "/" | relURL }}">
+      <span class="marca-icone" aria-hidden="true">{{ partial "icone.html" "livro" }}</span>
+      <span class="marca-nome">BíbliaCCB</span>
+    </a>
+    {{ else }}
+    <a class="voltar" href="{{ .Parent.RelPermalink }}">
+      {{ partial "icone.html" "voltar" }}
+      <span>{{ .Params.book }}</span>
+    </a>
+    {{ end }}
+    {{- $naBusca := eq .Layout "busca" }}
+    <form class="busca-campo busca-topo" role="search" action="{{ "/busca/" | relURL }}"{{ if $naBusca }} data-busca{{ end }}>
+      <label for="busca-topo" class="so-leitor">Buscar na Bíblia</label>
+      {{ partial "icone.html" "busca" }}
+      <input id="busca-topo" name="q" type="search" enterkeyhint="search" placeholder="Palavra ou referência, como Jo 3:16" autocomplete="off"{{ if $naBusca }} autofocus{{ end }}>
+    </form>
+    <nav class="cabecalho-links" aria-label="Principal">
+      <a href="{{ "/" | relURL }}#livros">Livros</a>
+    </nav>
+    <div class="cabecalho-acoes">
+      {{ if eq .Kind "page" }}{{ if .Params.usfm }}
+      <button type="button" class="botao-icone" data-escala aria-label="Tamanho do texto"><span class="aa">Aa</span></button>
+      {{ end }}{{ end }}
+      <button type="button" class="botao-icone tema-desktop" data-tema-alternar aria-label="Alternar tema claro e escuro"><span class="tema-icones" aria-hidden="true"><span class="tema-icone tema-lua">{{ partial "icone.html" "lua" }}</span><span class="tema-icone tema-sol">{{ partial "icone.html" "sol" }}</span></span></button>
+    </div>
+  </div>
+</header>

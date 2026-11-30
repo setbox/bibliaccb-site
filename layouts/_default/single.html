@@ -1,0 +1,37 @@
+{{ define "descricao" }}{{ $cap := index site.Data.biblia .Params.usfm (string .Params.chapter) }}{{ with index $cap.verses 0 }}{{ .text | truncate 150 }}{{ end }}{{ end }}
+{{ define "main" }}
+{{ $cap := index site.Data.biblia .Params.usfm (string .Params.chapter) }}
+<div class="com-lateral">
+<div class="conteudo capitulo" data-capitulo data-titulo="{{ .Title }}" data-url="{{ .RelPermalink }}">
+  <nav class="trilha" aria-label="Trilha">
+    <a href="{{ "/" | relURL }}#livros">{{ if eq .Params.testament "VT" }}Velho Testamento{{ else }}Novo Testamento{{ end }}</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ .Parent.RelPermalink }}">{{ .Params.book }}</a>
+    <span aria-hidden="true">/</span>
+    <span>Capítulo {{ .Params.chapter }}</span>
+  </nav>
+
+  <h1 class="display">{{ .Title }}</h1>
+
+  <article class="texto" data-pagefind-body data-pagefind-meta="title:{{ .Title }}" data-pagefind-sort="ordem:{{ printf "%02d%03d" .Params.order .Params.chapter }}">
+    {{ range $cap.verses }}
+    <p class="versiculo" id="v{{ .n }}"><a class="versiculo-numero" href="#v{{ .n }}" aria-label="Versículo {{ .n }}">{{ .n }}</a>{{ .text }}</p>
+    {{ end }}
+  </article>
+
+  {{ partial "anuncio.html" (dict "tipo" "texto" "slot" "texto-capitulo") }}
+
+  <nav class="vizinhos" aria-label="Capítulos vizinhos">
+    {{ with .Params.prev }}{{ if .path }}
+    <a class="cartao cartao-link vizinho" href="{{ .path | relURL }}"><span class="rotulo">Anterior</span><span class="vizinho-nome">{{ .title }}</span></a>
+    {{ end }}{{ else }}<span></span>{{ end }}
+    {{ with .Params.next }}{{ if .path }}
+    <a class="cartao cartao-link vizinho vizinho-proximo" href="{{ .path | relURL }}"><span class="rotulo">Próximo</span><span class="vizinho-nome">{{ .title }}</span></a>
+    {{ end }}{{ end }}
+  </nav>
+</div>
+<div class="lateral">
+  {{ partial "anuncio.html" (dict "tipo" "torre" "slot" "torre") }}
+</div>
+</div>
+{{ end }}

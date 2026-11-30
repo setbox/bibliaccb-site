@@ -1,0 +1,38 @@
+{{ define "descricao" }}{{ .Title }}, {{ .Params.chapters }} capítulos, na Almeida Revista e Corrigida.{{ end }}
+{{ define "main" }}
+{{ $books := site.Data.biblia.books }}
+{{ $usfm := .Params.usfm }}
+<div class="com-lateral">
+<div class="conteudo livro">
+  <section class="apresentacao">
+    <p class="rotulo">{{ if eq .Params.testament "VT" }}Velho Testamento{{ else }}Novo Testamento{{ end }}</p>
+    <h1 class="display">{{ .Title }}</h1>
+    <p class="suave pequeno"><span class="dado">{{ .Params.chapters }}</span> {{ if eq .Params.chapters 1 }}capítulo{{ else }}capítulos{{ end }}</p>
+  </section>
+
+  <section class="capitulos">
+    <h2 class="rotulo">Capítulos</h2>
+    <ol class="grade-capitulos" data-livro="{{ .Params.usfm }}">
+      {{ range .Pages.ByWeight }}
+      <li><a class="capitulo-numero dado" href="{{ .RelPermalink }}" aria-label="{{ .Title }}">{{ .Params.chapter }}</a></li>
+      {{ end }}
+    </ol>
+  </section>
+
+  {{ partial "anuncio.html" (dict "tipo" "nativo" "slot" "nativo-conteudo") }}
+
+  {{ $i := 0 }}{{ range $k, $b := $books }}{{ if eq $b.usfm $usfm }}{{ $i = $k }}{{ end }}{{ end }}
+  <nav class="vizinhos" aria-label="Livros vizinhos">
+    {{ if gt $i 0 }}{{ with index $books (sub $i 1) }}
+    <a class="cartao cartao-link vizinho" href="{{ printf "/%s/" .slug | relURL }}"><span class="rotulo">Anterior</span><span class="vizinho-nome">{{ .name }}</span></a>
+    {{ end }}{{ else }}<span></span>{{ end }}
+    {{ if lt $i (sub (len $books) 1) }}{{ with index $books (add $i 1) }}
+    <a class="cartao cartao-link vizinho vizinho-proximo" href="{{ printf "/%s/" .slug | relURL }}"><span class="rotulo">Próximo</span><span class="vizinho-nome">{{ .name }}</span></a>
+    {{ end }}{{ end }}
+  </nav>
+</div>
+<div class="lateral">
+  {{ partial "anuncio.html" (dict "tipo" "torre" "slot" "torre") }}
+</div>
+</div>
+{{ end }}
