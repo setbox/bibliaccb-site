@@ -1,7 +1,7 @@
-@font-face { font-family: "DM Sans"; src: url("/fonts/dmsans-variable.woff2") format("woff2"); font-weight: 100 1000; font-style: normal; font-display: swap; }
-@font-face { font-family: "DM Sans"; src: url("/fonts/dmsans-italic-variable.woff2") format("woff2"); font-weight: 100 1000; font-style: italic; font-display: swap; }
-@font-face { font-family: "Cormorant"; src: url("/fonts/cormorant-variable.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "Cormorant"; src: url("/fonts/cormorant-italic-variable.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../fonts/dmsans-variable.woff2") format("woff2"); font-weight: 100 1000; font-style: normal; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../fonts/dmsans-italic-variable.woff2") format("woff2"); font-weight: 100 1000; font-style: italic; font-display: swap; }
+@font-face { font-family: "Cormorant"; src: url("../fonts/cormorant-variable.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant"; src: url("../fonts/cormorant-italic-variable.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }
 
 :root {
   --fundo: #FAF9F7;

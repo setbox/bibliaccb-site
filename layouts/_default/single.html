@@ -4,7 +4,7 @@
 <div class="com-lateral">
 <div class="conteudo capitulo" data-capitulo data-titulo="{{ .Title }}" data-url="{{ .RelPermalink }}">
   <nav class="trilha" aria-label="Trilha">
-    <a href="{{ "/" | relURL }}#livros">{{ if eq .Params.testament "VT" }}Velho Testamento{{ else }}Novo Testamento{{ end }}</a>
+    <a href="{{ site.Home.RelPermalink }}#livros">{{ if eq .Params.testament "VT" }}Velho Testamento{{ else }}Novo Testamento{{ end }}</a>
     <span aria-hidden="true">/</span>
     <a href="{{ .Parent.RelPermalink }}">{{ .Params.book }}</a>
     <span aria-hidden="true">/</span>

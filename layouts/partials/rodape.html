@@ -2,7 +2,7 @@
 <footer class="rodape">
   <div class="rodape-dentro">
     <div>
-      <a class="marca" href="{{ "/" | relURL }}">
+      <a class="marca" href="{{ site.Home.RelPermalink }}">
         <span class="marca-icone" aria-hidden="true">{{ partial "icone.html" "livro" }}</span>
         <span class="marca-nome">BíbliaCCB</span>
       </a>
@@ -11,10 +11,10 @@
     <div>
       <h2>Site</h2>
       <ul>
-        <li><a href="{{ "/" | relURL }}">Início</a></li>
-        <li><a href="{{ "/" | relURL }}#livros">Livros</a></li>
-        <li><a href="{{ "/busca/" | relURL }}">Busca</a></li>
-        <li><a href="{{ "/sobre/" | relURL }}">Sobre o texto</a></li>
+        <li><a href="{{ site.Home.RelPermalink }}">Início</a></li>
+        <li><a href="{{ site.Home.RelPermalink }}#livros">Livros</a></li>
+        <li><a href="{{ "busca/" | relURL }}">Busca</a></li>
+        <li><a href="{{ "sobre/" | relURL }}">Sobre o texto</a></li>
       </ul>
     </div>
     <div>

@@ -24,10 +24,10 @@
   {{ $i := 0 }}{{ range $k, $b := $books }}{{ if eq $b.usfm $usfm }}{{ $i = $k }}{{ end }}{{ end }}
   <nav class="vizinhos" aria-label="Livros vizinhos">
     {{ if gt $i 0 }}{{ with index $books (sub $i 1) }}
-    <a class="cartao cartao-link vizinho" href="{{ printf "/%s/" .slug | relURL }}"><span class="rotulo">Anterior</span><span class="vizinho-nome">{{ .name }}</span></a>
+    <a class="cartao cartao-link vizinho" href="{{ printf "%s/" .slug | relURL }}"><span class="rotulo">Anterior</span><span class="vizinho-nome">{{ .name }}</span></a>
     {{ end }}{{ else }}<span></span>{{ end }}
     {{ if lt $i (sub (len $books) 1) }}{{ with index $books (add $i 1) }}
-    <a class="cartao cartao-link vizinho vizinho-proximo" href="{{ printf "/%s/" .slug | relURL }}"><span class="rotulo">Próximo</span><span class="vizinho-nome">{{ .name }}</span></a>
+    <a class="cartao cartao-link vizinho vizinho-proximo" href="{{ printf "%s/" .slug | relURL }}"><span class="rotulo">Próximo</span><span class="vizinho-nome">{{ .name }}</span></a>
     {{ end }}{{ end }}
   </nav>
 </div>

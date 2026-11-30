@@ -1,0 +1,49 @@
+name: Compilar e publicar
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  publicar:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: ${{ github.workflow }}
+      cancel-in-progress: false
+    steps:
+      - name: Site
+        uses: actions/checkout@v4
+        with:
+          path: bibliaccb-site
+
+      - name: Texto e scripts (repositório privado)
+        uses: actions/checkout@v4
+        with:
+          repository: setbox/bibliaccb-scripts
+          ssh-key: ${{ secrets.SCRIPTS_DEPLOY_KEY }}
+          path: bibliaccb-scripts
+
+      - name: Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.155.3'
+          extended: true
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Compilar, indexar a busca e conferir
+        working-directory: bibliaccb-site
+        run: make build BASEURL=https://setbox.github.io/bibliaccb-site/ BASE=/bibliaccb-site/
+
+      - name: Publicar no GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./bibliaccb-site/public

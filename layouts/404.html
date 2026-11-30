@@ -2,6 +2,6 @@
 {{ define "main" }}
 <div class="conteudo texto-corrido">
   <h1 class="display">Página não encontrada</h1>
-  <p class="prosa">O endereço não existe ou mudou. Volte para a <a href="{{ "/" | relURL }}">lista de livros</a> ou use a <a href="{{ "/busca/" | relURL }}">busca</a>.</p>
+  <p class="prosa">O endereço não existe ou mudou. Volte para a <a href="{{ site.Home.RelPermalink }}">lista de livros</a> ou use a <a href="{{ "busca/" | relURL }}">busca</a>.</p>
 </div>
 {{ end }}

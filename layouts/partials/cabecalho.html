@@ -1,7 +1,7 @@
 <header class="cabecalho">
   <div class="cabecalho-conteudo">
     {{ if or .IsHome (eq .Kind "section") (eq .Layout "texto") (eq .Layout "busca") }}
-    <a class="marca" href="{{ "/" | relURL }}">
+    <a class="marca" href="{{ site.Home.RelPermalink }}">
       <span class="marca-icone" aria-hidden="true">{{ partial "icone.html" "livro" }}</span>
       <span class="marca-nome">BíbliaCCB</span>
     </a>
@@ -12,13 +12,13 @@
     </a>
     {{ end }}
     {{- $naBusca := eq .Layout "busca" }}
-    <form class="busca-campo busca-topo" role="search" action="{{ "/busca/" | relURL }}"{{ if $naBusca }} data-busca{{ end }}>
+    <form class="busca-campo busca-topo" role="search" action="{{ "busca/" | relURL }}"{{ if $naBusca }} data-busca{{ end }}>
       <label for="busca-topo" class="so-leitor">Buscar na Bíblia</label>
       {{ partial "icone.html" "busca" }}
       <input id="busca-topo" name="q" type="search" enterkeyhint="search" placeholder="Palavra ou referência, como Jo 3:16" autocomplete="off"{{ if $naBusca }} autofocus{{ end }}>
     </form>
     <nav class="cabecalho-links" aria-label="Principal">
-      <a href="{{ "/" | relURL }}#livros">Livros</a>
+      <a href="{{ site.Home.RelPermalink }}#livros">Livros</a>
     </nav>
     <div class="cabecalho-acoes">
       {{ if eq .Kind "page" }}{{ if .Params.usfm }}

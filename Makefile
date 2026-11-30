@@ -1,5 +1,7 @@
 PAGEFIND = npx -y pagefind@1.5.2
 SCRIPTS ?= ../bibliaccb-scripts
+BASEURL ?=
+BASE ?= /
 
 .PHONY: dados dev build
 
@@ -14,7 +16,8 @@ dev: dados
 	hugo server -e development --disableFastRender
 
 build: dados
-	@test -f $(SCRIPTS)/LICENCA-SBB.pdf || (echo "Sem licença da SBB ($(SCRIPTS)/LICENCA-SBB.pdf): publicação bloqueada." && exit 1)
-	hugo --minify
+	@test -f $(SCRIPTS)/LICENCA.md || (echo "Sem registro da autorização de uso do texto ($(SCRIPTS)/LICENCA.md): publicação bloqueada." && exit 1)
+	rm -rf public
+	hugo --minify $(if $(BASEURL),--baseURL $(BASEURL))
 	$(PAGEFIND) --site public
-	$(MAKE) -C $(SCRIPTS) conferir SITE=$(CURDIR)
+	$(MAKE) -C $(SCRIPTS) conferir SITE=$(CURDIR) BASE=$(BASE)

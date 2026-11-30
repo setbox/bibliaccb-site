@@ -1,5 +1,6 @@
 const script = document.currentScript || document.querySelector('script[data-pagefind]');
 const caminhoPagefind = script ? script.dataset.pagefind : '/pagefind/pagefind.js';
+const base = (script && script.dataset.base) || '/';
 const livros = JSON.parse(document.getElementById('livros-dados').textContent);
 const form = document.querySelector('[data-busca]');
 const campo = form.querySelector('input');
@@ -33,15 +34,15 @@ function referencias(texto) {
   const refs = [];
   for (const livro of candidatos(nome, compacto(m[1]))) {
     if (cap === null) {
-      refs.push({ titulo: livro.nome, detalhe: `${livro.caps} ${livro.caps === 1 ? 'capítulo' : 'capítulos'}`, url: `/${livro.slug}/` });
+      refs.push({ titulo: livro.nome, detalhe: `${livro.caps} ${livro.caps === 1 ? 'capítulo' : 'capítulos'}`, url: `${base}${livro.slug}/` });
       continue;
     }
     if (cap < 1 || cap > livro.caps) continue;
     if (verso === null) {
       const total = livro.versos[cap - 1];
-      refs.push({ titulo: `${livro.nome} ${cap}`, detalhe: `${total} ${total === 1 ? 'versículo' : 'versículos'}`, url: `/${livro.slug}/${cap}/` });
+      refs.push({ titulo: `${livro.nome} ${cap}`, detalhe: `${total} ${total === 1 ? 'versículo' : 'versículos'}`, url: `${base}${livro.slug}/${cap}/` });
     } else if (verso >= 1 && verso <= livro.versos[cap - 1]) {
-      refs.push({ titulo: `${livro.nome} ${cap}:${verso}`, detalhe: 'Ir para o versículo', url: `/${livro.slug}/${cap}/#v${verso}` });
+      refs.push({ titulo: `${livro.nome} ${cap}:${verso}`, detalhe: 'Ir para o versículo', url: `${base}${livro.slug}/${cap}/#v${verso}` });
     }
   }
   return refs;
@@ -73,7 +74,7 @@ let pagefind = null;
 async function carregar() {
   if (!pagefind) {
     pagefind = await import(caminhoPagefind);
-    await pagefind.options({ excerptLength: 24 });
+    await pagefind.options({ excerptLength: 24, baseUrl: base });
   }
   return pagefind;
 }

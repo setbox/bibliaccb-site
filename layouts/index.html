@@ -29,7 +29,7 @@
       <h3 class="so-leitor">{{ $t.titulo }}</h3>
       <ul class="lista cartao">
         {{ range $books }}{{ if eq .testament $t.nome }}
-        <li><a class="linha" href="{{ printf "/%s/" .slug | relURL }}"><span class="linha-nome">{{ .name }}</span><span class="dado suave">{{ .chapters }} cap.</span>{{ partial "icone.html" "seta" }}</a></li>
+        <li><a class="linha" href="{{ printf "%s/" .slug | relURL }}"><span class="linha-nome">{{ .name }}</span><span class="dado suave">{{ .chapters }} cap.</span>{{ partial "icone.html" "seta" }}</a></li>
         {{ end }}{{ end }}
       </ul>
     </div>
