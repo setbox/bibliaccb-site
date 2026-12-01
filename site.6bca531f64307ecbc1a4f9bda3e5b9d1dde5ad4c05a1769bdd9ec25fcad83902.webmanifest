@@ -1,7 +1,7 @@
 {
   "name": "BíbliaCCB",
   "short_name": "BíbliaCCB",
-  "description": "A Bíblia Sagrada na Almeida Revista e Corrigida, a versão usada nas congregações, para ler no celular.",
+  "description": "A Bíblia Sagrada para ler no celular, na versão usada nas congregações.",
   "lang": "pt-BR",
   "start_url": "/",
   "scope": "/",
