@@ -1,3 +1,5 @@
+import { criarReferencias, carregarPagefind } from './referencias.js';
+
 const script = document.currentScript || document.querySelector('script[data-pagefind]');
 const caminhoPagefind = script ? script.dataset.pagefind : '/pagefind/pagefind.js';
 const base = (script && script.dataset.base) || '/';
@@ -11,42 +13,7 @@ const grupoRefs = document.querySelector('[data-busca-grupo-refs]');
 const listaRefs = document.querySelector('[data-busca-refs]');
 const LIMITE = 30;
 
-const normalizar = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[\s.]/g, '');
-
-const compacto = (s) => s.toLowerCase().replace(/[\s.]/g, '');
-
-function candidatos(nome, original) {
-  const literal = livros.filter((l) => compacto(l.abrev) === original || compacto(l.nome) === original);
-  if (literal.length) return literal;
-  const exato = livros.filter((l) => normalizar(l.abrev) === nome || normalizar(l.nome) === nome);
-  if (exato.length) return exato;
-  if (nome.length < 2) return [];
-  return livros.filter((l) => normalizar(l.nome).startsWith(nome)).slice(0, 4);
-}
-
-function referencias(texto) {
-  const m = texto.trim().match(/^([1-3]?\s*[A-Za-zÀ-ÿ.\s]*?[A-Za-zÀ-ÿ])\.?\s*(?:(\d+)(?:\s*[:.,]\s*(\d+))?)?$/);
-  if (!m) return [];
-  const nome = normalizar(m[1]);
-  if (!nome) return [];
-  const cap = m[2] ? Number(m[2]) : null;
-  const verso = m[3] ? Number(m[3]) : null;
-  const refs = [];
-  for (const livro of candidatos(nome, compacto(m[1]))) {
-    if (cap === null) {
-      refs.push({ titulo: livro.nome, detalhe: `${livro.caps} ${livro.caps === 1 ? 'capítulo' : 'capítulos'}`, url: `${base}${livro.slug}/` });
-      continue;
-    }
-    if (cap < 1 || cap > livro.caps) continue;
-    if (verso === null) {
-      const total = livro.versos[cap - 1];
-      refs.push({ titulo: `${livro.nome} ${cap}`, detalhe: `${total} ${total === 1 ? 'versículo' : 'versículos'}`, url: `${base}${livro.slug}/${cap}/` });
-    } else if (verso >= 1 && verso <= livro.versos[cap - 1]) {
-      refs.push({ titulo: `${livro.nome} ${cap}:${verso}`, detalhe: 'Ir para o versículo', url: `${base}${livro.slug}/${cap}/#v${verso}` });
-    }
-  }
-  return refs;
-}
+const referencias = criarReferencias(livros, base);
 
 function cartao(url, titulo, detalhe, html) {
   const li = document.createElement('li');
@@ -70,14 +37,6 @@ function mostrarRefs(refs) {
   grupoRefs.hidden = refs.length === 0;
 }
 
-let pagefind = null;
-async function carregar() {
-  if (!pagefind) {
-    pagefind = await import(caminhoPagefind);
-    await pagefind.options({ excerptLength: 24, baseUrl: base });
-  }
-  return pagefind;
-}
 
 let ultimaBusca = 0;
 async function buscar(texto) {
@@ -93,7 +52,7 @@ async function buscar(texto) {
   tituloTexto.hidden = refs.length === 0;
   estado.textContent = 'Buscando...';
   try {
-    const pf = await carregar();
+    const pf = await carregarPagefind(caminhoPagefind, base, 24);
     const resposta = await pf.search(texto, { sort: { ordem: 'asc' } });
     if (id !== ultimaBusca) return;
     const dados = await Promise.all(resposta.results.slice(0, LIMITE).map((r) => r.data()));

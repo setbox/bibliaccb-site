@@ -20,6 +20,6 @@
 <script id="livros-dados" type="application/json">{{ $livros | jsonify | safeJS }}</script>
 {{ end }}
 {{ define "scripts" }}
-{{ $js := resources.Get "js/busca.js" | minify | fingerprint }}
+{{ $js := resources.Get "js/busca.js" | js.Build (dict "minify" true "format" "esm") | fingerprint }}
 <script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" data-pagefind="{{ "pagefind/pagefind.js" | relURL }}" data-base="{{ site.Home.RelPermalink }}"></script>
 {{ end }}

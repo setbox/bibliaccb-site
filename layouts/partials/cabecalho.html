@@ -12,10 +12,16 @@
     </a>
     {{ end }}
     {{- $naBusca := eq .Layout "busca" }}
-    <form class="busca-campo busca-topo" role="search" action="{{ "busca/" | relURL }}"{{ if $naBusca }} data-busca{{ end }}>
+    {{- $livros := slice }}
+    {{- range site.Data.biblia.books }}{{ $livros = $livros | append (dict "nome" .name "abrev" .abbr "slug" .slug "caps" .chapters "versos" .verses) }}{{ end }}
+    {{- $livrosJSON := $livros | jsonify | resources.FromString "livros.json" | minify | fingerprint }}
+    <form class="busca-campo busca-topo" role="search" action="{{ "busca/" | relURL }}"{{ if $naBusca }} data-busca{{ else }} data-sugestoes data-base="{{ site.Home.RelPermalink }}" data-pagefind="{{ "pagefind/pagefind.js" | relURL }}" data-livros="{{ $livrosJSON.RelPermalink }}"{{ end }}>
       <label for="busca-topo" class="so-leitor">Buscar na Bíblia</label>
       {{ partial "icone.html" "busca" }}
-      <input id="busca-topo" name="q" type="search" enterkeyhint="search" placeholder="Palavra ou referência, como Jo 3:16" autocomplete="off"{{ if $naBusca }} autofocus{{ end }}>
+      <input id="busca-topo" name="q" type="search" enterkeyhint="search" placeholder="Palavra ou referência, como Jo 3:16" autocomplete="off"{{ if $naBusca }} autofocus{{ else }} role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugestoes"{{ end }}>
+      {{- if not $naBusca }}
+      <div class="sugestoes" id="sugestoes" role="listbox" aria-label="Sugestões" data-sugestoes-painel hidden></div>
+      {{- end }}
     </form>
     <nav class="cabecalho-links" aria-label="Principal">
       <a href="{{ site.Home.RelPermalink }}#livros">Livros</a>

@@ -1,11 +1,8 @@
-{{- /* Espaço de anúncio da Vitrine. Parâmetros: tipo (nativo | texto | torre) e slot (nome do slot na Vitrine). */ -}}
+{{- /* Espaço de anúncio da Vitrine. Parâmetros: tipo (nativo | texto | torre) e slot (nome do slot na Vitrine). Em produção, a Vitrine desenha o anúncio e o rótulo "Publicidade". */ -}}
 {{- $tipo := .tipo -}}
 {{- $slot := .slot -}}
 {{- if hugo.IsProduction -}}
-<aside class="anuncio anuncio-{{ $tipo }}" aria-label="Publicidade">
-  <span class="anuncio-rotulo">Publicidade</span>
-  <div class="anuncio-espaco" data-vitrine-slot="{{ $slot }}" id="vitrine-{{ $slot }}"></div>
-</aside>
+<div class="anuncio anuncio-{{ $tipo }}" data-vitrine-slot="{{ $slot }}" id="vitrine-{{ $slot }}"></div>
 {{- else -}}
 <aside class="anuncio anuncio-{{ $tipo }}" aria-label="Publicidade">
   <span class="anuncio-rotulo">Publicidade</span>

@@ -15,7 +15,7 @@
 
   <article class="texto" data-pagefind-body data-pagefind-meta="title:{{ .Title }}" data-pagefind-sort="ordem:{{ printf "%02d%03d" .Params.order .Params.chapter }}">
     {{ range $cap.verses }}
-    <p class="versiculo" id="v{{ .n }}"><a class="versiculo-numero" href="#v{{ .n }}" aria-label="Versículo {{ .n }}">{{ .n }}</a>{{ .text }}</p>
+    <p class="versiculo" id="v{{ .n }}"><a class="versiculo-numero" href="#v{{ .n }}" aria-label="Versículo {{ .n }}" data-pagefind-ignore>{{ .n }}</a>{{ .text }}</p>
     {{ end }}
   </article>
 
