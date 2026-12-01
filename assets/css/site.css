@@ -205,6 +205,8 @@ a { color: var(--tinta-marca); }
 .rodape-legal { grid-column: 1 / -1; margin: 0; padding-top: 24px; border-top: 1px solid var(--borda); font-size: 13px; line-height: 20px; color: var(--texto-suave); }
 
 /* Espaços de anúncio da Vitrine (componente Espaço de anúncio do stylebook do RelatórioCCB) */
+.ponte { margin: 0; padding: 14px 16px; border-left: 3px solid var(--acao); background: var(--superficie-2); border-radius: 0 12px 12px 0; font-size: 16px; line-height: 26px; color: var(--texto-suave); }
+.ponte a { color: var(--tinta-marca); font-weight: 500; text-decoration: underline; text-underline-offset: .2em; }
 .anuncio { display: flex; flex-direction: column; gap: 6px; }
 .anuncio-rotulo { font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-suave); }
 .anuncio-torre[data-vitrine-slot] { width: 300px; min-height: 618px; }

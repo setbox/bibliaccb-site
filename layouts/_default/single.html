@@ -19,6 +19,11 @@
     {{ end }}
   </article>
 
+  {{- $pontes := site.Data.relatorio }}
+  {{- with index $pontes (mod (add (mul .Params.order 7) .Params.chapter) (len $pontes)) }}
+  <p class="ponte">{{ .antes }} <a href="{{ site.Params.relatorio }}{{ .caminho }}">{{ .link }}</a> {{ .depois }}</p>
+  {{- end }}
+
   {{ partial "anuncio.html" (dict "tipo" "texto" "slot" "texto-capitulo") }}
 
   <nav class="vizinhos" aria-label="Capítulos vizinhos">
