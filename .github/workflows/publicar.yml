@@ -40,7 +40,7 @@ jobs:
 
       - name: Compilar, indexar a busca e conferir
         working-directory: bibliaccb-site
-        run: make build BASEURL=https://setbox.github.io/bibliaccb-site/ BASE=/bibliaccb-site/
+        run: make build BASEURL=https://bibliaccb.net/ BASE=/
 
       - name: Publicar no GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
