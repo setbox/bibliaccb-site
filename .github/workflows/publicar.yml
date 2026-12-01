@@ -16,12 +16,12 @@ jobs:
       cancel-in-progress: false
     steps:
       - name: Site
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: bibliaccb-site
 
       - name: Texto e scripts (repositório privado)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: setbox/bibliaccb-scripts
           ssh-key: ${{ secrets.SCRIPTS_DEPLOY_KEY }}
@@ -34,7 +34,7 @@ jobs:
           extended: true
 
       - name: Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
 

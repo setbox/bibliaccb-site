@@ -3,9 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ block "titulo" . }}{{ if .IsHome }}{{ site.Title }}: a Bíblia Sagrada, Almeida Revista e Corrigida{{ else }}{{ .Title }} - {{ site.Title }}{{ end }}{{ end }}</title>
+<title>{{ block "titulo" . }}{{ if .IsHome }}{{ site.Title }}: a Bíblia Sagrada para ler no celular{{ else }}{{ .Title }} - {{ site.Title }}{{ end }}{{ end }}</title>
 <meta name="description" content="{{ block "descricao" . }}{{ site.Params.descricao }}{{ end }}">
 <link rel="canonical" href="{{ .Permalink }}">
+{{- $og := resources.Get "icones/og.png" | fingerprint }}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="{{ template "titulo" . }}">
+<meta property="og:description" content="{{ template "descricao" . }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $og.Permalink }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BíbliaCCB, a Bíblia Sagrada para ler no celular">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FAF9F7">
 {{- $ico := resources.Get "icones/favicon.ico" | fingerprint }}
 {{- $svg := resources.Get "icones/favicon.svg" | fingerprint }}

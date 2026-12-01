@@ -2,9 +2,9 @@
 {{ $books := site.Data.biblia.books }}
 <div class="conteudo inicio">
   <section class="apresentacao">
-    <p class="rotulo">Almeida Revista e Corrigida</p>
+    <p class="rotulo">Velho e Novo Testamento</p>
     <h1 class="display">A Bíblia Sagrada, <em>para ler onde estiver</em></h1>
-    <p class="prosa suave">Tradução de João Ferreira de Almeida, na versão usada nas congregações.</p>
+    <p class="prosa suave">Os 66 livros, na versão usada nas congregações.</p>
   </section>
 
 
@@ -44,6 +44,14 @@
       <span class="link-acao pequeno">HinárioCCB.net ↗</span>
     </span>
   </a>
+
+  <div class="cartao chamada culto">
+    <span class="chamada-icone">{{ partial "icone.html" "local" }}</span>
+    <p class="chamada-texto">
+      <span class="titulo-3">Vai ao culto esta semana?</span>
+      <span class="suave pequeno">Veja os <a class="link-acao" href="{{ site.Params.relatorio }}ccb-perto-de-mim">horários de culto das casas de oração perto de você</a> no RelatórioCCB.</span>
+    </p>
+  </div>
 
   <div class="inicio-torre">
     {{ partial "anuncio.html" (dict "tipo" "torre" "slot" "torre") }}

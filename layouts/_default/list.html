@@ -1,4 +1,4 @@
-{{ define "descricao" }}{{ .Title }}, {{ .Params.chapters }} capítulos, na Almeida Revista e Corrigida.{{ end }}
+{{ define "descricao" }}{{ .Title }}, {{ .Params.chapters }} {{ if eq .Params.chapters 1 }}capítulo{{ else }}capítulos{{ end }}, para ler no celular.{{ end }}
 {{ define "main" }}
 {{ $books := site.Data.biblia.books }}
 {{ $usfm := .Params.usfm }}

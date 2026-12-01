@@ -8,6 +8,6 @@ enableRobotsTXT = true
 disableKinds = ["taxonomy", "term", "rss"]
 
 [params]
-descricao = "A Bíblia Sagrada na Almeida Revista e Corrigida, a versão usada nas congregações, para ler no celular."
+descricao = "A Bíblia Sagrada para ler no celular, na versão usada nas congregações."
 hinario = "https://hinarioccb.net/"
 relatorio = "https://relatorioccb.net/"

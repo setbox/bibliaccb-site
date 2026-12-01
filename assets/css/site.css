@@ -150,7 +150,8 @@ a { color: var(--tinta-marca); }
 
 .chamada { display: flex; gap: 14px; padding: 16px; }
 .chamada-icone { flex: none; width: 44px; height: 44px; border-radius: 999px; background: var(--superficie-2); display: flex; align-items: center; justify-content: center; color: var(--texto); }
-.chamada-texto { display: flex; flex-direction: column; gap: 2px; }
+.chamada-texto { display: flex; flex-direction: column; gap: 2px; margin: 0; }
+.culto .link-acao { text-decoration: underline; text-underline-offset: .2em; }
 
 /* Livro */
 .capitulos { display: flex; flex-direction: column; gap: 12px; }
@@ -234,12 +235,13 @@ a { color: var(--tinta-marca); }
   .versiculo { scroll-margin-top: 96px; }
   .busca-campo.busca-topo { display: flex; order: 0; flex: 1 1 auto; min-width: 0; max-width: 480px; margin-bottom: 0; }
   .display { font-size: 56px; line-height: 60px; letter-spacing: -0.025em; }
-  .inicio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; row-gap: 24px; align-items: start; grid-template-rows: auto auto auto auto 1fr;
-    grid-template-areas: "livros apresentacao" "livros continuar" "livros nativo" "livros chamada" "livros torre"; }
+  .inicio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; row-gap: 24px; align-items: start; grid-template-rows: auto auto auto auto auto 1fr;
+    grid-template-areas: "livros apresentacao" "livros continuar" "livros nativo" "livros chamada" "livros culto" "livros torre"; }
   .inicio .apresentacao { grid-area: apresentacao; }
   .inicio .continuar { grid-area: continuar; }
   .inicio .anuncio-nativo { grid-area: nativo; }
   .inicio .chamada { grid-area: chamada; }
+  .inicio .culto { grid-area: culto; }
   .inicio .livros { grid-area: livros; }
   .inicio-torre { grid-area: torre; display: flex; justify-content: center; position: sticky; top: 88px; }
   .com-lateral { max-width: 1120px; margin: 0 auto; padding-right: 48px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 32px; align-items: start; }

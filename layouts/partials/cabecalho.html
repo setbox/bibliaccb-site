@@ -1,6 +1,6 @@
 <header class="cabecalho">
   <div class="cabecalho-conteudo">
-    {{ if or .IsHome (eq .Kind "section") (eq .Layout "texto") (eq .Layout "busca") }}
+    {{ if or .IsHome (eq .Kind "section") (eq .Layout "busca") }}
     <a class="marca" href="{{ site.Home.RelPermalink }}">
       <span class="marca-icone" aria-hidden="true">{{ partial "icone.html" "livro" }}</span>
       <span class="marca-nome">BíbliaCCB</span>
