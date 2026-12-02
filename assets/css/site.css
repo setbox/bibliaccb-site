@@ -215,6 +215,11 @@ a { color: var(--tinta-marca); }
 .anuncio-nativo .anuncio-espaco { min-height: 120px; }
 .anuncio-texto .anuncio-espaco { min-height: 96px; }
 .anuncio-torre .anuncio-espaco { width: 300px; min-height: 600px; }
+.lofi-caixa { container-type: inline-size; }
+.lofi-caixa:has([data-vitrine-state="empty"], [data-vitrine-state="error"]) { display: none; }
+.anuncio-lofi[data-vitrine-slot] { min-height: 104px; align-items: center; }
+@container (min-width: 350px) { .anuncio-lofi[data-vitrine-slot] { min-height: 118px; } }
+.anuncio-lofi .anuncio-espaco { width: 100%; max-width: 350px; min-height: 100px; margin: 0 auto; }
 .anuncio-exemplo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--texto-suave); font-size: 13px; line-height: 18px; }
 .anuncio[data-vitrine-state="empty"], .anuncio[data-vitrine-state="error"] { display: none !important; }
 .inicio-torre, .lateral { display: none; }
@@ -235,18 +240,20 @@ a { color: var(--tinta-marca); }
   .versiculo { scroll-margin-top: 96px; }
   .busca-campo.busca-topo { display: flex; order: 0; flex: 1 1 auto; min-width: 0; max-width: 480px; margin-bottom: 0; }
   .display { font-size: 56px; line-height: 60px; letter-spacing: -0.025em; }
-  .inicio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; row-gap: 24px; align-items: start; grid-template-rows: auto auto auto auto auto 1fr;
-    grid-template-areas: "livros apresentacao" "livros continuar" "livros nativo" "livros chamada" "livros culto" "livros torre"; }
+  .inicio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; row-gap: 24px; align-items: start; grid-template-rows: auto auto auto auto auto auto 1fr;
+    grid-template-areas: "livros lofi" "livros apresentacao" "livros continuar" "livros nativo" "livros chamada" "livros culto" "livros torre"; }
   .inicio .apresentacao { grid-area: apresentacao; }
   .inicio .continuar { grid-area: continuar; }
   .inicio .anuncio-nativo { grid-area: nativo; }
+  .inicio .lofi-caixa { grid-area: lofi; }
+  .inicio .lofi-caixa .anuncio-lofi { align-items: flex-end; }
   .inicio .chamada { grid-area: chamada; }
   .inicio .culto { grid-area: culto; }
   .inicio .livros { grid-area: livros; }
   .inicio-torre { grid-area: torre; display: flex; justify-content: center; position: sticky; top: 88px; }
   .com-lateral { max-width: 1120px; margin: 0 auto; padding-right: 48px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 32px; align-items: start; }
   .com-lateral > .conteudo { width: 100%; }
-  .lateral { display: block; position: sticky; top: 88px; padding-top: 32px; }
+  .lateral { display: flex; flex-direction: column; gap: 24px; position: sticky; top: 88px; padding-top: 32px; }
   .rodape-dentro { padding-left: 48px; padding-right: 48px; }
 }
 
