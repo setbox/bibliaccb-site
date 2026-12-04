@@ -47,6 +47,60 @@
 {{ $css := resources.Get "css/site.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{- if hugo.IsProduction }}
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+(function () {
+  var ANALYTICS = '{{ site.Params.analytics }}';
+
+  function ler() {
+    try {
+      var valor = localStorage.getItem('consentimento');
+      if (valor === 'aceito') return true;
+      if (valor === 'recusado') return false;
+    } catch (e) {}
+    return null;
+  }
+
+  function sinais(medicao) {
+    return { analytics_storage: medicao ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
+  }
+
+  function carregarMedicao() {
+    if (window.medicaoCarregada) return;
+    window.medicaoCarregada = true;
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + ANALYTICS;
+    document.head.appendChild(script);
+    gtag('js', new Date());
+    gtag('config', ANALYTICS);
+  }
+
+  function apagarCookiesDaMedicao() {
+    var dominio = location.hostname.replace(/^www\./, '');
+    document.cookie.split('; ').forEach(function (par) {
+      var nome = par.split('=')[0];
+      if (!/^_ga/.test(nome)) return;
+      document.cookie = nome + '=; Max-Age=0; Path=/';
+      document.cookie = nome + '=; Max-Age=0; Path=/; Domain=' + dominio;
+    });
+  }
+
+  var guardado = ler();
+  gtag('consent', 'default', sinais(guardado === true));
+  if (guardado === true) carregarMedicao();
+
+  window.bibliaConsentimento = {
+    guardado: guardado,
+    gravar: function (medicao) {
+      try { localStorage.setItem('consentimento', medicao ? 'aceito' : 'recusado'); } catch (e) {}
+      gtag('consent', 'update', sinais(medicao));
+      if (medicao) carregarMedicao(); else apagarCookiesDaMedicao();
+    }
+  };
+})();
+</script>
 <script async src="https://vitrine.setbox.com.br/t.js" data-site="bibliaccb"></script>
 {{- end }}
 </head>
@@ -57,6 +111,18 @@
 {{ block "main" . }}{{ end }}
 </main>
 {{ partial "rodape.html" . }}
+{{- if hugo.IsProduction }}
+<section id="aviso-cookies" class="aviso-cookies" aria-labelledby="aviso-cookies-titulo" hidden>
+  <div class="aviso-cookies-texto">
+    <h2 id="aviso-cookies-titulo">Cookies neste site</h2>
+    <p>Usamos o Google Analytics para saber quais páginas ajudam, sem nome nem e-mail. A medição só liga com a sua permissão.</p>
+  </div>
+  <div class="aviso-cookies-botoes">
+    <button type="button" class="aviso-cookies-botao" data-consentimento="recusar">Recusar</button>
+    <button type="button" class="aviso-cookies-botao aviso-cookies-aceitar" data-consentimento="aceitar">Aceitar</button>
+  </div>
+</section>
+{{- end }}
 {{ $js := resources.Get "js/site.js" | minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 {{- if ne .Layout "busca" }}

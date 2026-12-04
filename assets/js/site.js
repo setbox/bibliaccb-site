@@ -24,6 +24,24 @@
   });
   rotularTema();
 
+  var aviso = document.getElementById('aviso-cookies');
+  var consentimento = window.bibliaConsentimento;
+  if (aviso && consentimento) {
+    var mostrarAviso = function (visivel) {
+      aviso.hidden = !visivel;
+      document.body.classList.toggle('com-aviso', visivel);
+    };
+    if (consentimento.guardado === null) mostrarAviso(true);
+    document.addEventListener('click', function (evento) {
+      var botao = evento.target.closest('[data-consentimento]');
+      if (!botao) return;
+      var acao = botao.getAttribute('data-consentimento');
+      if (acao === 'abrir') { mostrarAviso(true); return; }
+      consentimento.gravar(acao === 'aceitar');
+      mostrarAviso(false);
+    });
+  }
+
   var escalas = ['1', '1.15', '1.3'];
   document.querySelectorAll('[data-escala]').forEach(function (botao) {
     botao.addEventListener('click', function () {

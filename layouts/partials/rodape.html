@@ -27,6 +27,9 @@
       <h2>Preferências</h2>
       <ul>
         <li><button type="button" data-tema-alternar><span data-tema-rotulo>Tema escuro</span></button></li>
+        {{- if hugo.IsProduction }}
+        <li><button type="button" data-consentimento="abrir">Preferências de cookies</button></li>
+        {{- end }}
       </ul>
     </div>
     <p class="rodape-legal">© 2026 Setbox Serviços Digitais · CNPJ 08.889.601/0001-09<br>Av. Carneiro Leão, 563 - Zona 01, Maringá / PR - 87014-010</p>
